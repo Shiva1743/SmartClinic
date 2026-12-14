@@ -1,0 +1,70 @@
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  transition: grid-template-columns 0.2s;
+
+  &.collapsed { grid-template-columns: 70px 1fr; }
+}
+
+.sidebar {
+  background: #1f2d3d;
+  color: #fff;
+  padding: 16px 10px;
+
+  .logo {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 8px 12px 20px;
+  }
+
+  nav { display: flex; flex-direction: column; gap: 4px; }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+
+    &:hover { background: #2d3f55; color: #fff; }
+    &.active { background: #2a9d8f; color: #fff; }
+  }
+}
+
+.main { display: flex; flex-direction: column; min-width: 0; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+
+  .menu-btn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .user { display: flex; align-items: center; gap: 14px; }
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #e63946;
+  color: #fff;
+  cursor: pointer;
+}
+
+.content {
+  padding: 24px;
+  background: #f4f6f8;
+  flex: 1;
+}

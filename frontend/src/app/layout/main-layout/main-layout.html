@@ -1,0 +1,32 @@
+<div class="layout">
+     <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">✚ @if (!collapsed()) { <span>SmartClinic</span> }</div>
+
+    <nav>
+      @for (item of menu; track item.link) {
+        <a [routerLink]="item.link"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+          <span class="icon">{{ item.icon }}</span>
+          @if (!collapsed()) { <span>{{ item.label }}</span> }
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <!-- RIGHT SIDE -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" (click)="toggle()">☰</button>
+      <div class="user">
+        <span>{{ auth.fullName }} <small>({{ auth.role }})</small></span>
+        <button class="logout-btn" (click)="auth.logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

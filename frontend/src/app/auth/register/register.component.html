@@ -1,0 +1,37 @@
+<div class="page">
+  <div class="card">
+    <div class="brand">
+      <!-- <div class="brand-icon">✚</div> -->
+      <h2>SmartClinic</h2>
+      <p>Your Health, Our Priority</p>
+    </div>
+    <h2>Create Account</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>Full Name</label>
+      <input formControlName="fullName" placeholder="Name" />
+      @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+        <small class="err">Name Required</small>
+      }
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="you@example.com" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small class="err">Enter Valid Email</small>
+      }
+      <label>Phone</label>
+      <input formControlName="phone" placeholder="10 Digit Number" />
+      @if (form.controls.phone.touched && form.controls.phone.invalid) {
+        <small class="err">Enter 10 Digit Number</small>
+      }
+      <label>Password</label>
+      <input type="password" formControlName="password" placeholder="Minimum 6 characters" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="err">Minimum 6 characters</small>
+      }
+      @if (error) { <div class="alert">{{ error }}</div> }
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Please wait...' : 'Sign-Up' }}
+      </button>
+    </form>
+    <p class="switch">Already have an Account? <a routerLink="/login">Please Login</a></p>
+  </div>
+</div>

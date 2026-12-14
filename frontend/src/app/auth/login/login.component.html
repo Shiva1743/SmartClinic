@@ -1,0 +1,62 @@
+<div class="login-container">
+  <div class="login-card">
+
+    <div class="brand">
+      <!-- <div class="brand-icon">✚</div> -->
+      <h2>SmartClinic</h2>
+      <p>Your Health, Our Priority</p>
+    </div>
+
+    <div class="welcome">
+      <h1>Welcome Back!</h1>
+      <p>Please login to your account</p>
+      @if (error()) { <div class="alert">{{ error()}}</div> }
+    </div>
+
+    <!-- use of FormGroup -->
+    <form [formGroup]="loginForm" (ngSubmit)="loginSubmit()">
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" formControlName="email" name="email" placeholder="Enter your email" required />
+      @if(loginForm.controls.email.touched && loginForm.controls.email.invalid){
+          <small class="err">Enter Valid Email</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" formControlName="password" name="password" placeholder="Enter your password" required />
+      @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+        <small class="err">Password Required</small>
+      }
+    </div>
+    <div class="form-options">
+      <label class="remember">
+        <input type="checkbox" name="remember" />
+        Remember me
+      </label>
+      <a href="#">Forgot Password?</a>
+    </div>
+
+    <button type="submit" class="login-btn" [disabled]="loading()">
+      {{ loading() ? 'Please wait...' : 'Sign In' }} <span>→</span>
+    </button>
+
+    </form>
+
+    <div class="divider">
+      <span>Secure Healthcare Access</span>
+    </div>
+
+    <p class="register-text">
+      Don't have an account?
+      <a routerLink="/register">Create Account</a>
+    </p>
+
+    <div class="footer">
+      © 2026 SmartClinic. All rights reserved.
+    </div>
+
+  </div>
+</div>

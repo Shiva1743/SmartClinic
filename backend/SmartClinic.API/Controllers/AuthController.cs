@@ -57,6 +57,7 @@ namespace SmartClinic.API.Controllers
 
             return Ok(new {message = "Registration Successful"});
         }
+
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDto loginDto)
         {

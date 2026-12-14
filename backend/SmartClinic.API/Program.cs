@@ -39,6 +39,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 });
 builder.Services.AddAuthorization();
 
+// 4. CORS (For Angular Project)
+builder.Services.AddCors(o => o.AddPolicy("AllowAngular", p =>
+    p.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()
+));
+
+
 // 5. Controllers + Swagger (Authorize button sathe)
 // Add services to the container.
 builder.Services.AddControllers();
@@ -109,6 +115,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("AllowAngular");      // 2. UseRouting/MapControllers ni PEHLA
 
 app.UseAuthentication();
 app.UseAuthorization();
