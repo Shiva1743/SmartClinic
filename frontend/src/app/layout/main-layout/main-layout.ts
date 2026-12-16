@@ -16,7 +16,7 @@ interface MenuItem {
   templateUrl: './main-layout.html',
 })
 export class MainLayout {
-  private auth = inject(AuthService);
+  auth = inject(AuthService);
   collapsed = signal(false);
 
   toggle() {
@@ -27,6 +27,7 @@ export class MainLayout {
   private menus: Record<string, MenuItem[]> = {
     Admin: [
       { label: 'Dashboard',    icon: '🏠', link: '/admin' },
+      { label: 'Departments',      icon: '🩺', link: '/departments' },
       { label: 'Doctors',      icon: '🩺', link: '/admin/doctors' },
       { label: 'Patients',     icon: '🧑', link: '/admin/patients' },
     ],
